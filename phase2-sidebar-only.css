@@ -1,0 +1,119 @@
+/* ========================================================================
+ * OBSERVATORY FIREFOX — PHASE 2 / ARCHIVE SIDEBAR v0.1
+ * Based on the user's own completed Phase 1 CSS. This section does not
+ * change tab width, tab borders, address bar, header, or bookmarks toolbar.
+ * Everything in this block is cosmetic. Native sidebar commands remain.
+ * ======================================================================== */
+:root {
+  --obs-archive-bg: #111a2b;
+  --obs-archive-rail: #1b293d;
+  --obs-archive-panel: #152238;
+  --obs-archive-card: #24364e;
+  --obs-archive-hover: #30465e;
+  --obs-archive-brass: #b99a62;
+  --obs-archive-muted: #aeb9ca;
+  --obs-archive-text: #ecdfc2;
+  --obs-archive-radius: 5px;
+}
+
+/* [S1] Left rail: keep native buttons and their built-in actions. */
+#sidebar-main,
+sidebar-main {
+  --sidebar-background-color: var(--obs-archive-rail) !important;
+  --sidebar-text-color: var(--obs-archive-text) !important;
+  --sidebar-border-color: #806c48 !important;
+  --toolbarbutton-icon-fill: #d7b778 !important;
+  --button-background-color-ghost-hover: rgb(215 183 120 / 14%) !important;
+  --button-background-color-ghost-active: rgb(215 183 120 / 22%) !important;
+  background: linear-gradient(180deg, #1e2d42 0%, #19263a 55%, #141e30 100%) !important;
+  color: var(--obs-archive-text) !important;
+  border-inline-end: 1px solid #594d38 !important;
+}
+
+/* Supports button elements that are exposed in the browser's main DOM.
+   Some Firefox versions encapsulate these in a shadow root, in which case
+   the inherited theme variables above are the intended fallback. */
+#sidebar-main :is(button, toolbarbutton),
+sidebar-main :is(button, toolbarbutton) {
+  border-radius: var(--obs-archive-radius) !important;
+}
+#sidebar-main :is(button, toolbarbutton):hover,
+sidebar-main :is(button, toolbarbutton):hover {
+  background: rgb(215 183 120 / 14%) !important;
+}
+#sidebar-main :is(button, toolbarbutton):focus-visible,
+sidebar-main :is(button, toolbarbutton):focus-visible {
+  outline: 2px solid var(--obs-archive-brass) !important;
+  outline-offset: -2px !important;
+}
+
+/* [S2] Native expanded sidebar: archive case, no new functional controls. */
+#sidebar-box {
+  --sidebar-background-color: var(--obs-archive-panel) !important;
+  --sidebar-text-color: var(--obs-archive-text) !important;
+  --sidebar-border-color: #806c48 !important;
+  --button-background-color-ghost-hover: #30465e !important;
+  --button-background-color-ghost-active: #385371 !important;
+  background: linear-gradient(180deg, #142035 0%, #101a2b 100%) !important;
+  color: var(--obs-archive-text) !important;
+  border-inline-end: 1px solid #796647 !important;
+}
+
+/* Cosmetic archive title. It is NOT a clickable toolbar or a new panel. */
+#sidebar-box::before {
+  content: "✦  OBSERVATORY / ARCHIVE" !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  flex: none !important;
+  align-self: stretch !important;
+  min-height: 33px !important;
+  padding: 10px 10px 7px 13px !important;
+  border-bottom: 1px solid #816a48 !important;
+  background: linear-gradient(90deg, #132035, #1a2a40 75%, #152237) !important;
+  color: #d9bc83 !important;
+  font: 600 10px/16px "Yu Gothic UI", "Meiryo UI", system-ui, sans-serif !important;
+  letter-spacing: .65px !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}
+
+/* Firefox's existing title, controls, and close button remain usable. */
+#sidebar-panel-header,
+#sidebar-header {
+  background: #152238 !important;
+  color: #e4d8ba !important;
+  border-bottom: 1px solid #62533e !important;
+  min-height: 36px !important;
+}
+#sidebar-title,
+#sidebar-panel-header .sidebar-panel-title {
+  color: #e4d8ba !important;
+  font-weight: 600 !important;
+}
+#sidebar-box :is(toolbarbutton, button):hover {
+  background-color: rgb(215 183 120 / 12%) !important;
+  border-radius: 4px !important;
+}
+
+/* [S3] Panel surface and divider — do not alter layout or scrolling. */
+#sidebar,
+#sidebar-browser {
+  background: var(--obs-archive-panel) !important;
+  color: var(--obs-archive-text) !important;
+}
+#sidebar-splitter,
+#sidebar-launcher-splitter {
+  background: #6b593e !important;
+  border-color: #6b593e !important;
+  width: 1px !important;
+  min-width: 1px !important;
+}
+
+/* [S4] If the launcher is hidden, don't force an empty icon column. */
+:root[inFullscreen] #sidebar-box::before {
+  min-height: 27px !important;
+  padding-block: 6px !important;
+}
+
+/* To disable the decorative ARCHIVE label, comment out the
+   #sidebar-box::before block above. */

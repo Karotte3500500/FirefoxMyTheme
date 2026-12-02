@@ -1,0 +1,508 @@
+/* OBSERVATORY FIREFOX | Flat Edition v0.3 - transparent tab surfaces
+ * Phase 1 + Phase 2 layout and styling preserved; only tab fills changed.
+ */
+/* FLAT COLOR EDITION / Phase 1 visual refresh, Phase 2 preserved. */
+/*
+ * OBSERVATORY FIREFOX | Phase 1 v0.7 — narrow inactive tabs + top-edge-only border
+ * 横タブ / 深い群青 / 真鍮 / 四角いレトロな計器盤
+ *
+ * Firefox 157+ (Nova) 想定。v0.6の実機スクリーンショットをベースに調整。v0.7実機未検証。
+ * すべてのルールを元に戻すにはこのファイルを取り除いてFirefox再起動。
+ * 以前のバージョンとは併用せず、置き換えて使ってください。
+ */
+
+/* 01. COLORS & KNOBS ------------------------------------------------------- */
+:root {
+  --obs-night: #151d2f;
+  --obs-night-deep: #101827;
+  --obs-plate: #26344a;
+  --obs-plate-lit: #34475f;
+  --obs-plate-idle: #1d2a3d;
+  --obs-gold: #d7b778;
+  --obs-gold-dark: #806c48;
+  --obs-parchment: #ecdfc2;
+  --obs-muted: #bdc4d0;
+  --obs-corner: 3px;    /* アドレスバーなどの角丸 */
+
+  /* Firefox側のテーマ色をできるだけ揃える */
+  --lwt-accent-color: var(--obs-night) !important;
+  --lwt-text-color: var(--obs-parchment) !important;
+  --toolbar-bgcolor: var(--obs-plate) !important;
+  --toolbar-color: var(--obs-parchment) !important;
+  --toolbarbutton-icon-fill: var(--obs-parchment) !important;
+  --toolbox-background-color: var(--obs-night) !important;
+  --toolbox-text-color: var(--obs-parchment) !important;
+  --toolbar-background-color: var(--obs-plate) !important;
+  --tab-background-color-selected: transparent !important;
+  --tab-selected-bgcolor: transparent !important;
+  --tab-selected-textcolor: var(--obs-parchment) !important;
+  --sidebar-background-color: var(--obs-night) !important;
+  --sidebar-text-color: var(--obs-parchment) !important;
+  --sidebar-border-color: var(--obs-gold-dark) !important;
+  --toolbar-field-background-color: var(--obs-night-deep) !important;
+  --toolbar-field-color: var(--obs-parchment) !important;
+  --toolbar-field-border-color: var(--obs-gold-dark) !important;
+  --toolbar-field-focus-background-color: var(--obs-night-deep) !important;
+  --toolbar-field-focus-color: var(--obs-parchment) !important;
+  --toolbar-field-focus-border-color: var(--obs-gold) !important;
+}
+
+/* 02. A PANEL OF THREE DISTINCT METAL SURFACES ----------------------------- */
+#navigator-toolbox {
+  color: var(--obs-parchment) !important;
+  background: var(--obs-night) !important;
+  border-bottom: 1px solid var(--obs-gold-dark) !important;
+  font-family: "Yu Gothic UI", "Meiryo UI", Meiryo, system-ui, sans-serif !important;
+}
+
+/* 上段は装飾を抑えた単色のタブバー */
+#TabsToolbar {
+  background: #192539 !important;
+  color: var(--obs-parchment) !important;
+  box-shadow: inset 0 -2px 0 #685738 !important;
+}
+
+/* 中段は一段明るい単色の操作パネル */
+#nav-bar {
+  background: #26384f !important;
+  color: var(--obs-parchment) !important;
+  border-top: 1px solid #a38a59 !important;
+  border-bottom: 1px solid #82704f !important;
+  box-shadow: none !important;
+}
+
+/* 下段のブックマークバーは控えめなインデックス帯 */
+#PersonalToolbar {
+  background: #1b293d !important;
+  color: var(--obs-parchment) !important;
+  border-bottom: 1px solid #766346 !important;
+  box-shadow: none !important;
+}
+
+/* 03. CLASSICAL RECTANGULAR TABS (v0.7) ------------------------------- */
+/* v0.5の不具合修正:
+ * 選択タブの .tab-background に z-index:3 を設定すると、タブ内容（文字、
+ * アイコン、閉じるボタン）より前面に出て隠れることがあった。
+ * v0.6は疑似要素を使わず、背景要素のCSSだけで金属プレートを描画する。
+ */
+:root {
+  --obs-active-tab-rise: 3.5px;    /* 選択中だけ上に伸びる量。例: 3px / 7px */
+  --obs-active-tab-line: 2.5px; /* ユーザー調整値：選択中の真鍮ライン */
+  --obs-inactive-tab-line: 2px; /* 非選択タブの上辺ライン */
+
+  /* タブ幅。非選択 < 選択中。狭いウィンドウでは min-width まで縮む */
+  --obs-inactive-tab-width: 134px;
+  --obs-active-tab-width: 170px;
+  --obs-inactive-tab-min-width: 100px;
+  --obs-active-tab-min-width: 120px;
+}
+#tabbrowser-tabs:not([orient="vertical"]) {
+  --tab-min-height: 38px !important;
+}
+
+/* 全タブを四角形のまま整列させる */
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([pinned]) {
+  --obs-tab-edge: #566780;
+  --obs-tab-face: transparent;
+  --obs-tab-text: #8ca3c1;
+  padding-inline: 0 !important;
+  /* Firefox の通常の可変幅を、このテーマの上限幅に置き換える */
+  width: var(--obs-inactive-tab-width) !important;
+  flex: 0 1 var(--obs-inactive-tab-width) !important;
+  min-width: var(--obs-inactive-tab-min-width) !important;
+  max-width: var(--obs-inactive-tab-width) !important;
+}
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([pinned]):hover:not([selected],[visually-selected],[visuallyselected]) {
+  --obs-tab-edge: #8a95aa;
+  --obs-tab-face: transparent;
+}
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([pinned]):is([selected],[visually-selected],[visuallyselected]) {
+  --obs-tab-face: transparent;
+  --obs-tab-text: #f2e7cc;
+  /* 選択中だけ広めのタブ幅にする。アイコン・タイトル・×はそのまま */
+  width: var(--obs-active-tab-width) !important;
+  flex: 0 1 var(--obs-active-tab-width) !important;
+  min-width: var(--obs-active-tab-min-width) !important;
+  max-width: var(--obs-active-tab-width) !important;
+}
+
+/* 背景はタブ内容の「後ろ」。重なり順を固定する。 */
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([pinned]) .tab-background {
+  position: relative !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  border: 0 !important;
+  border-top: var(--obs-inactive-tab-line) solid var(--obs-tab-edge) !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  clip-path: none !important;
+  background: var(--obs-tab-face) !important;
+  background-image: none !important;
+  /* 非選択タブ：上下左右の枠を描かず、上辺ラインだけ残す */
+  box-shadow: none !important;
+  filter: none !important;
+  margin-block: 7px 0 !important;
+  margin-inline: 3px 0 !important;
+}
+/* v0.5の疑似要素は描画しない。文字の上に重ならないようにする。 */
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([pinned]) .tab-background::before,
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([pinned]) .tab-background::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 選択中だけ高くする (7px → 2px 上余白)、上線は2.5pxの真鍮色。 */
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([pinned]):is([selected],[visually-selected],[visuallyselected]) .tab-background {
+  z-index: 0 !important;  /* v0.5の z-index:3 は使用禁止 */
+  margin-block-start: calc(7px - var(--obs-active-tab-rise)) !important;
+  border-top: var(--obs-active-tab-line) solid #e3bc77 !important;
+  box-shadow: none !important;
+  animation: upUp 0.4s ease-out;
+}
+
+@keyframes upUp {
+  0% {
+    transform: translateY(4px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* tab-background には内容を載せない。文字・アイコン・閉じるボタンは前面。 */
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([pinned]) .tab-content {
+  position: relative !important;
+  z-index: 2 !important;
+  padding-inline: 12px 10px !important;
+  border-radius: 0 !important;
+  min-height: 31px !important;
+}
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([pinned]) .tab-label {
+  color: var(--obs-tab-text) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([pinned]) .tab-icon-image {
+  width: 16px !important;
+  height: 16px !important;
+}
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([pinned]) .tab-close-button {
+  border-radius: 2px !important;
+}
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:not([pinned]) .tab-close-button:hover {
+  background: rgb(215 183 120 / 13%) !important;
+}
+#tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:focus-visible .tab-content {
+  outline: 2px solid #e3bc77 !important;
+  outline-offset: -2px !important;
+}
+
+#TabsToolbar {
+  box-shadow: inset 0 -1px 0 #c29b57, inset 0 -2px 0 #6f5b37 !important;
+}
+
+/* 04. ADDRESS BAR — FLAT INSTRUMENT PANEL --------------------------------- */
+#urlbar-background {
+  background: #101b2d !important;
+  border: 2px solid #a68b5b !important;
+  border-radius: var(--obs-corner) !important;
+  box-shadow: none !important;
+}
+
+#urlbar:is([focused], [open]) #urlbar-background {
+  border-color: var(--obs-gold) !important;
+  box-shadow: 0 0 0 1px rgb(215 183 120 / 22%) !important;
+}
+
+#urlbar-input { color: var(--obs-parchment) !important; }
+#urlbar-input::placeholder { color: #9daabb !important; opacity: 0.85 !important; }
+
+/* URL候補が開くときの丸みも抑える（動作は変えない） */
+#urlbar[open] > .urlbarView,
+#urlbar[open] .urlbarView {
+  border-radius: 3px !important;
+}
+
+/* 05. BUTTONS AND BOOKMARKS ------------------------------------------------ */
+#nav-bar toolbarbutton:not([disabled]):hover > .toolbarbutton-icon,
+#TabsToolbar toolbarbutton:not([disabled]):hover > .toolbarbutton-icon,
+#PersonalToolbar toolbarbutton:not([disabled]):hover > .toolbarbutton-icon {
+  background-color: rgb(215 183 120 / 16%) !important;
+  border-radius: 3px !important;
+}
+
+/* 六角形のような装飾は避け、操作ボタンの押しやすさを維持 */
+#nav-bar .toolbarbutton-1,
+#PersonalToolbar .toolbarbutton-1 {
+  color: var(--obs-parchment) !important;
+}
+
+/* 06. LEFT SIDEBAR / LAUNCHER --------------------------------------------- */
+#sidebar-main,
+sidebar-main,
+#sidebar-box {
+  --sidebar-background-color: var(--obs-night) !important;
+  --sidebar-text-color: var(--obs-parchment) !important;
+  --sidebar-border-color: var(--obs-gold-dark) !important;
+  background: #1b293d !important;
+  color: var(--obs-parchment) !important;
+}
+
+#sidebar-launcher-splitter,
+#sidebar-splitter {
+  background-color: #79674a !important;
+}
+
+/* 07. ACCESSIBILITY & SAFETY ---------------------------------------------- */
+/* 動きを増やさない。光の点滅も追加しない。 */
+@media (prefers-reduced-motion: reduce) {
+  #tabbrowser-tabs .tab-background,
+  #urlbar-background {
+    transition: none !important;
+  }
+}
+
+
+/* ------------------------------------------------------------------------
+ * 08. CONCEPT FIDELITY PASS (v0.4)
+ * IMPORTANT: This section is a VISUAL overlay; it does not create Firefox
+ * commands, menus, bookmarks, new tabs or actual browser functions.
+ * ---------------------------------------------------------------------- */
+
+/* Nova 157+ has radius tokens beyond #urlbar-background. The screenshot
+ * showed our GOLD BORDER as a pill: target the input container as well. */
+:root {
+  --obs-engraving-height: 22px;
+  --obs-instrument-radius: 2px;
+  --border-radius-xsmall: 2px !important;
+  --border-radius-small: 3px !important;
+  --border-radius-medium: 4px !important;
+  --tab-border-radius: 2px !important;
+  --toolbarbutton-border-radius: 3px !important;
+  --popup-border-radius: 5px !important;
+  --urlbar-border-radius: 2px !important;
+}
+
+/* Flat title strip ABOVE the tabs. A CSS label, not a new toolbar. */
+:root:not([inFullscreen]) #TabsToolbar {
+  position: relative !important;
+  padding-block-start: var(--obs-engraving-height) !important;
+  background: #192539 !important;
+}
+:root:not([inFullscreen]) #TabsToolbar::before {
+  content: "✦   OBSERVATORY  ·  TERMINAL    /    ARCHIVE 001" !important;
+  position: absolute !important;
+  inset-block-start: 0 !important;
+  inset-inline-start: 0 !important;
+  inset-inline-end: 0 !important;
+  height: calc(var(--obs-engraving-height) - 1px) !important;
+  box-sizing: border-box !important;
+  padding: 4px 14px 0 14px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  border-bottom: 1px solid #68593f !important;
+  background: #152135 !important;
+  color: #d9c494 !important;
+  font: 600 10px/15px "Yu Gothic UI", "Meiryo UI", sans-serif !important;
+  letter-spacing: 1.4px !important;
+  text-shadow: none !important;
+  pointer-events: none !important;
+}
+/* In fullscreen do not add unused space. */
+:root[inFullscreen] #TabsToolbar::before { display: none !important; }
+
+/* タブの形と装飾はセクション03で一元管理。 */
+/* Square the input, identity group, and background to address Nova's pill. */
+#urlbar,
+#urlbar-input-container,
+.urlbar-input-container,
+#urlbar-background,
+.urlbar-background,
+#identity-box,
+#searchbar {
+  border-radius: var(--obs-instrument-radius) !important;
+}
+#urlbar-background, .urlbar-background {
+  margin-top: 1px !important;
+  background: #101b2d !important;
+  border: 1px solid #3e4465 !important;
+  box-shadow: none !important;
+}
+#urlbar[focused] #urlbar-background,
+#urlbar[open] #urlbar-background {
+  border-color: #e3c586 !important;
+  box-shadow: 0 0 0 1px rgb(227 197 134 / 20%) !important;
+}
+#nav-bar {
+  background: #1f2e40 !important;
+  border-bottom: 1px solid #75674f !important;
+  box-shadow: none !important;
+}
+
+/* A non-interactive 'INDEX' engraving on the existing bookmark row.
+ * NOTE: real bookmark titles and functionality are untouched. */
+#PersonalToolbar::before {
+  content: "✧  INDEX" !important;
+  display: inline-flex !important;
+  flex: none !important;
+  align-items: center !important;
+  align-self: center !important;
+  margin-inline: 9px 7px !important;
+  padding-inline: 1px 11px !important;
+  border-inline-end: 1px solid #796747 !important;
+  color: #d7bf91 !important;
+  font: 600 10px/20px "Yu Gothic UI", "Meiryo UI", sans-serif !important;
+  letter-spacing: 1px !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}
+#PersonalToolbar {
+  background: #1b293d !important;
+  border-bottom: 1px solid #ab8c54 !important;
+  min-height: 28px !important;
+}
+#PersonalToolbar .bookmark-item {
+  border-radius: 2px !important;
+}
+#PersonalToolbar .bookmark-item:hover {
+  background: rgb(199 171 117 / 14%) !important;
+}
+
+/* Utility icons use a subtle flat hover highlight. */
+#nav-bar toolbarbutton:not([disabled]):hover .toolbarbutton-icon,
+#TabsToolbar toolbarbutton:not([disabled]):hover .toolbarbutton-icon {
+  background: rgb(215 183 120 / 12%) !important;
+  outline: 1px solid rgb(215 183 120 / 24%) !important;
+  border-radius: 2px !important;
+}
+
+/* Keep the browser UI usable in high contrast / reduced-motion modes. */
+@media (prefers-reduced-motion: reduce) {
+  #urlbar-background, .tab-background { transition: none !important; }
+}
+
+/* OPT-OUT: If the top title strip interferes with a future Firefox update,
+ * comment out section #08's ::before rule and remove the padding-block-start
+ * declaration above. Likewise remove #PersonalToolbar::before for no INDEX.
+ */
+
+
+/* ========================================================================
+ * OBSERVATORY FIREFOX — PHASE 2 / ARCHIVE SIDEBAR v0.1
+ * Based on the user's own completed Phase 1 CSS. This section does not
+ * change tab width, tab borders, address bar, header, or bookmarks toolbar.
+ * Everything in this block is cosmetic. Native sidebar commands remain.
+ * ======================================================================== */
+:root {
+  --obs-archive-bg: #111a2b;
+  --obs-archive-rail: #1b293d;
+  --obs-archive-panel: #152238;
+  --obs-archive-card: #24364e;
+  --obs-archive-hover: #30465e;
+  --obs-archive-brass: #b99a62;
+  --obs-archive-muted: #aeb9ca;
+  --obs-archive-text: #ecdfc2;
+  --obs-archive-radius: 5px;
+}
+
+/* [S1] Left rail: keep native buttons and their built-in actions. */
+#sidebar-main,
+sidebar-main {
+  --sidebar-background-color: var(--obs-archive-rail) !important;
+  --sidebar-text-color: var(--obs-archive-text) !important;
+  --sidebar-border-color: #806c48 !important;
+  --toolbarbutton-icon-fill: #d7b778 !important;
+  --button-background-color-ghost-hover: rgb(215 183 120 / 14%) !important;
+  --button-background-color-ghost-active: rgb(215 183 120 / 22%) !important;
+  background: var(--obs-archive-rail) !important;
+  color: var(--obs-archive-text) !important;
+  border-inline-end: 1px solid #594d38 !important;
+}
+
+/* Supports button elements that are exposed in the browser's main DOM.
+   Some Firefox versions encapsulate these in a shadow root, in which case
+   the inherited theme variables above are the intended fallback. */
+#sidebar-main :is(button, toolbarbutton),
+sidebar-main :is(button, toolbarbutton) {
+  border-radius: var(--obs-archive-radius) !important;
+}
+#sidebar-main :is(button, toolbarbutton):hover,
+sidebar-main :is(button, toolbarbutton):hover {
+  background: rgb(215 183 120 / 14%) !important;
+}
+#sidebar-main :is(button, toolbarbutton):focus-visible,
+sidebar-main :is(button, toolbarbutton):focus-visible {
+  outline: 2px solid var(--obs-archive-brass) !important;
+  outline-offset: -2px !important;
+}
+
+/* [S2] Native expanded sidebar: archive case, no new functional controls. */
+#sidebar-box {
+  --sidebar-background-color: var(--obs-archive-panel) !important;
+  --sidebar-text-color: var(--obs-archive-text) !important;
+  --sidebar-border-color: #806c48 !important;
+  --button-background-color-ghost-hover: #30465e !important;
+  --button-background-color-ghost-active: #385371 !important;
+  background: var(--obs-archive-panel) !important;
+  color: var(--obs-archive-text) !important;
+  border-inline-end: 1px solid #796647 !important;
+}
+
+/* Cosmetic archive title. It is NOT a clickable toolbar or a new panel. */
+#sidebar-box::before {
+  content: "✦  OBSERVATORY / ARCHIVE" !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  flex: none !important;
+  align-self: stretch !important;
+  min-height: 33px !important;
+  padding: 10px 10px 7px 13px !important;
+  border-bottom: 1px solid #816a48 !important;
+  background: #17263b !important;
+  color: #d9bc83 !important;
+  font: 600 10px/16px "Yu Gothic UI", "Meiryo UI", system-ui, sans-serif !important;
+  letter-spacing: .65px !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}
+
+/* Firefox's existing title, controls, and close button remain usable. */
+#sidebar-panel-header,
+#sidebar-header {
+  background: #152238 !important;
+  color: #e4d8ba !important;
+  border-bottom: 1px solid #62533e !important;
+  min-height: 36px !important;
+}
+#sidebar-title,
+#sidebar-panel-header .sidebar-panel-title {
+  color: #e4d8ba !important;
+  font-weight: 600 !important;
+}
+#sidebar-box :is(toolbarbutton, button):hover {
+  background-color: rgb(215 183 120 / 12%) !important;
+  border-radius: 4px !important;
+}
+
+/* [S3] Panel surface and divider — do not alter layout or scrolling. */
+#sidebar,
+#sidebar-browser {
+  background: var(--obs-archive-panel) !important;
+  color: var(--obs-archive-text) !important;
+}
+#sidebar-splitter,
+#sidebar-launcher-splitter {
+  background: #6b593e !important;
+  border-color: #6b593e !important;
+  width: 1px !important;
+  min-width: 1px !important;
+}
+
+/* [S4] If the launcher is hidden, don't force an empty icon column. */
+:root[inFullscreen] #sidebar-box::before {
+  min-height: 27px !important;
+  padding-block: 6px !important;
+}
+
+/* To disable the decorative ARCHIVE label, comment out the
+   #sidebar-box::before block above. */

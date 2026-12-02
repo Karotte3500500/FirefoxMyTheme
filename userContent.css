@@ -1,0 +1,108 @@
+/* OBSERVATORY ARCHIVE — Phase 2 / optional sidebar inner-page skin
+ * Only applies to Firefox's internal sidebar documents, never websites.
+ * Firefox currently has both older Places tree and newer HTML panels.
+ * Do NOT broaden these @-moz-document filters to normal web pages.
+ */
+
+/* 1. The traditional bookmarks & history internal pages. */
+@-moz-document url("chrome://browser/content/places/bookmarksSidebar.xhtml"),
+               url("chrome://browser/content/places/historySidebar.xhtml") {
+  :root {
+    color-scheme: dark !important;
+    --sidebar-background-color: #152238 !important;
+    --sidebar-text-color: #ecdfc2 !important;
+    --toolbar-bgcolor: #152238 !important;
+    --toolbar-color: #ecdfc2 !important;
+    --button-background-color-ghost-hover: #30465e !important;
+    --selected-item-color: #e9d6ad !important;
+    --selected-item-background-color: #344a63 !important;
+  }
+  body,
+  #sidebar-search-container {
+    background: #152238 !important;
+    color: #ecdfc2 !important;
+  }
+  #bookmarks-view,
+  #historyTree,
+  .sidebar-placesTree {
+    background-color: #152238 !important;
+    color: #ecdfc2 !important;
+    font: 12px/1.5 "Yu Gothic UI", "Meiryo UI", system-ui, sans-serif !important;
+  }
+  /* The Places tree supports background and text customization, but not
+     normal HTML card margins or per-row rounded rectangles. */
+  .sidebar-placesTree treechildren::-moz-tree-row(hover),
+  #bookmarks-view treechildren::-moz-tree-row(hover),
+  #historyTree treechildren::-moz-tree-row(hover) {
+    background-color: #2a3d55 !important;
+  }
+  .sidebar-placesTree treechildren::-moz-tree-row(selected),
+  #bookmarks-view treechildren::-moz-tree-row(selected),
+  #historyTree treechildren::-moz-tree-row(selected) {
+    background-color: #364d69 !important;
+  }
+  .sidebar-placesTree treechildren::-moz-tree-cell-text(selected),
+  #bookmarks-view treechildren::-moz-tree-cell-text(selected),
+  #historyTree treechildren::-moz-tree-cell-text(selected) {
+    color: #f3e5c7 !important;
+  }
+  .sidebar-placesTree treechildren::-moz-tree-cell-text,
+  #bookmarks-view treechildren::-moz-tree-cell-text,
+  #historyTree treechildren::-moz-tree-cell-text {
+    color: #dce0e8 !important;
+  }
+}
+
+/* 2. The new built-in HTML bookmark panel, where available.
+ * These selectors are based on Firefox's 2026 sidebar-bookmark-list
+ * component; Firefox updates can change them. */
+@-moz-document url("chrome://browser/content/sidebar/sidebar-bookmarks.html"),
+               url("chrome://browser/content/sidebar/sidebar-history.html") {
+  :root {
+    color-scheme: dark !important;
+    --sidebar-background-color: #152238 !important;
+    --sidebar-text-color: #ecdfc2 !important;
+    --button-background-color-ghost-hover: #30465e !important;
+    --button-background-color-ghost-active: #3b526e !important;
+    --selected-item-background-color: #344a63 !important;
+    --selected-item-color: #f1e4c7 !important;
+    --sidebar-panel-list-item-height: 33px !important;
+    --border-radius-small: 4px !important;
+    --border-radius-medium: 5px !important;
+  }
+  body {
+    background: #152238 !important;
+    color: #ecdfc2 !important;
+    font-family: "Yu Gothic UI", "Meiryo UI", system-ui, sans-serif !important;
+  }
+  /* Folder rows as flat archive cards, preserving expand/collapse. */
+  details > summary,
+  .bookmark-folder-label {
+    background-color: #24364e !important;
+    color: #e8dfc7 !important;
+    border-radius: 4px !important;
+    margin: 3px 8px !important;
+    min-height: 30px !important;
+    box-sizing: border-box !important;
+  }
+  details > summary:hover,
+  .bookmark-folder-label:hover,
+  sidebar-bookmark-row:hover:not([selected]) {
+    background-color: #30465e !important;
+  }
+  details > summary:focus-visible,
+  .bookmark-folder-label:focus-visible,
+  sidebar-bookmark-row:focus-visible {
+    outline: 2px solid #d7b778 !important;
+    outline-offset: -2px !important;
+  }
+  sidebar-bookmark-row {
+    border-radius: 4px !important;
+    margin-inline: 8px !important;
+    color: #dce0e8 !important;
+  }
+  sidebar-bookmark-row[selected] {
+    background: #344a63 !important;
+    color: #f1e4c7 !important;
+  }
+}
