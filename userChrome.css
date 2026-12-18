@@ -506,3 +506,93 @@ sidebar-main :is(button, toolbarbutton):focus-visible {
 
 /* To disable the decorative ARCHIVE label, comment out the
    #sidebar-box::before block above. */
+
+
+/* ========================================================================
+ * OBSERVATORY FIREFOX — PHASE 3 / VERTICAL TAB INDEX
+ * 横タブの上辺ラインを、縦タブでは左側（inline-start）に移した意匠。
+ * Firefox純正の展開・折りたたみ、ピン留め、スクロール、ドラッグを維持する。
+ * ======================================================================== */
+
+@media not (forced-colors) {
+  #tabbrowser-tabs[orient="vertical"] {
+    --obs-vtab-idle-edge: #566780;
+    --obs-vtab-hover-edge: #8a95aa;
+    --obs-vtab-active-edge: #e3bc77;
+    --obs-vtab-idle-text: #8ca3c1;
+    --obs-vtab-active-text: #f2e7cc;
+
+    /* 横タブバーと同じフラットな群青。幅・行高はFirefoxに任せる。 */
+    background: #192539 !important;
+    color: var(--obs-parchment) !important;
+    font-family: "Yu Gothic UI", "Meiryo UI", Meiryo, system-ui, sans-serif !important;
+  }
+
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab {
+    --obs-vtab-edge: var(--obs-vtab-idle-edge);
+    --obs-vtab-line: var(--obs-inactive-tab-line);
+    --tab-text-color: var(--obs-vtab-idle-text) !important;
+    --tab-text-color-hover: var(--obs-muted) !important;
+    --tab-text-color-selected: var(--obs-vtab-active-text) !important;
+  }
+
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:hover {
+    --obs-vtab-edge: var(--obs-vtab-hover-edge);
+  }
+
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:is([selected], [visually-selected], [visuallyselected]) {
+    --obs-vtab-edge: var(--obs-vtab-active-edge);
+    --obs-vtab-line: var(--obs-active-tab-line);
+  }
+
+  /* 背景要素だけを装飾する。ピン留め・アイコンのみ表示でも同じ側辺ライン。
+   * 複数選択やドラッグ中のネイティブなハイライト／スタックは上書きしない。
+   * コンテナー色・グループのライン・分割表示の構造も残す。 */
+  #tabbrowser-tabs[orient="vertical"]:where(:not([movingtab], [movingtab-group]))
+  .tabbrowser-tab:where(:not([multiselected], [dragtarget], [small-stack], [big-stack]))
+  > .tab-stack > .tab-background:where(:not([multiselected], [dragover-groupTarget])) {
+    box-sizing: border-box !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border-inline-start: var(--obs-vtab-line) solid var(--obs-vtab-edge) !important;
+    outline-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* 選択色とは別に、キーボード操作時のフォーカスを明示する。 */
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:focus-visible > .tab-stack > .tab-background,
+  #tabbrowser-tabs[orient="vertical"][tablist-has-focus] .tabbrowser-tab.tablist-keyboard-focus > .tab-stack > .tab-background {
+    outline: 2px solid var(--obs-vtab-active-edge) !important;
+    outline-offset: -2px !important;
+  }
+
+  #tabbrowser-tabs[orient="vertical"] .tab-label {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+  }
+
+  /* 展開時の閉じるボタンだけを四角くする。
+   * 折りたたみ時にアイコンに重なるボタンの位置・形・背景は維持する。 */
+  #tabbrowser-tabs[orient="vertical"][expanded] .tab-close-button {
+    border-radius: 2px !important;
+  }
+  #tabbrowser-tabs[orient="vertical"][expanded] .tab-close-button:hover {
+    background-color: rgb(215 183 120 / 13%) !important;
+  }
+
+  /* 通常時とオーバーフロー時の両方の純正「新しいタブ」ボタン。 */
+  #tabbrowser-tabs[orient="vertical"] :is(#tabs-newtab-button, #vertical-tabs-newtab-button) {
+    --toolbarbutton-icon-fill: var(--obs-gold) !important;
+    color: var(--obs-parchment) !important;
+    border-radius: 2px !important;
+  }
+  #tabbrowser-tabs[orient="vertical"] :is(#tabs-newtab-button, #vertical-tabs-newtab-button):hover {
+    background-color: rgb(215 183 120 / 12%) !important;
+    outline: 1px solid rgb(215 183 120 / 24%) !important;
+    outline-offset: -1px !important;
+  }
+  #tabbrowser-tabs[orient="vertical"] :is(#tabs-newtab-button, #vertical-tabs-newtab-button):focus-visible {
+    outline: 2px solid var(--obs-vtab-active-edge) !important;
+    outline-offset: -2px !important;
+  }
+}
